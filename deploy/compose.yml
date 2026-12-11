@@ -1,3 +1,5 @@
+# NOTE: the API service is named wallet-api, never 'api': on the shared portfolio-edge network that name would
+# collide with Replay's api and break replay.<domain>.
 # Public read-mostly demo stack (wallet.<domain>). Lives in /opt/portfolio/wallet/ next to a clone in ./repo.
 # Nothing is published on the host: the API is reachable only through the shared Caddy on the portfolio-edge network.
 name: walletflow-demo
@@ -54,7 +56,7 @@ services:
       Simulator__ApiKey: ${PAYMENT_PROVIDER_API_KEY:?set PAYMENT_PROVIDER_API_KEY in .env}
       Simulator__FailureRate: "0.1"
 
-  api:
+  wallet-api:
     <<: *hardened
     mem_limit: 512m
     cpus: 1.0
