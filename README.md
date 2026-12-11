@@ -1,7 +1,7 @@
 # WalletFlow
 
-[![CI](https://github.com/elifbarlik/WalletFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/elifbarlik/WalletFlow/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/elifbarlik/WalletFlow/actions/workflows/codeql.yml/badge.svg)](https://github.com/elifbarlik/WalletFlow/actions/workflows/codeql.yml)
+[![CI](https://github.com/eliffb/WalletFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/eliffb/WalletFlow/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/eliffb/WalletFlow/actions/workflows/codeql.yml/badge.svg)](https://github.com/eliffb/WalletFlow/actions/workflows/codeql.yml)
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512bd4)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
