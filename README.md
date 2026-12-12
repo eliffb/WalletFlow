@@ -1,13 +1,23 @@
 # WalletFlow
 
-[![CI](https://github.com/elifbarlik/WalletFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/elifbarlik/WalletFlow/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/elifbarlik/WalletFlow/actions/workflows/codeql.yml/badge.svg)](https://github.com/elifbarlik/WalletFlow/actions/workflows/codeql.yml)
+[![CI](https://github.com/eliffb/WalletFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/eliffb/WalletFlow/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/eliffb/WalletFlow/actions/workflows/codeql.yml/badge.svg)](https://github.com/eliffb/WalletFlow/actions/workflows/codeql.yml)
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512bd4)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
 A digital-wallet and money-transfer REST API built to show how enterprise backends solve **consistency under
 concurrency, retry-safe payments, secure authentication, resilient integrations and reliable event delivery**.
 Stack: .NET 8, Clean Architecture, PostgreSQL, Redis, RabbitMQ, OpenTelemetry, Docker. All data is fictional.
+
+## Live demo
+
+**<https://wallet.elifbarlik.dev/swagger>**: the real API with fictional money; the database is wiped every night (03:30 UTC) and there are no demo passwords, so you register your own user.
+
+1. `POST /api/v1/auth/register`, then `POST /api/v1/auth/login`; copy the `accessToken` into **Authorize** (Bearer).
+2. `POST /api/v1/accounts` (currency `TRY`), then `POST /api/v1/accounts/{id}/topups` with `{"amount": 100, "sourceToken": "tok_test"}`.
+3. Create a second user and account, then `POST /api/v1/transfers` **twice with the same `Idempotency-Key` header**: the second call returns the first result and the money moves once.
+
+Limits on the public demo: 10 auth requests and 30 money requests per minute per client, 64 KB request bodies, no host ports (everything goes through a TLS reverse proxy). RabbitMQ, Jaeger and Seq are not exposed; screenshots of them are below.
 
 ## Architecture
 
